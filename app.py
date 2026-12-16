@@ -41,10 +41,10 @@ def dashboard():
 
 
 @app.post('/webhooks/demo')
-def receive_message(event: MessageEvent):
-    category = classify(event.text)
-    created = database.save_message(event, category)
-    return {'received': True, 'duplicate': not created}
+def receive_message(event: MessageEvent): #gelen json doğrula
+    category = classify(event.text) # mesajın kategorisi
+    created = database.save_message(event, category)#veritabanı kaydet 
+    return {'received': True, 'duplicate': not created} # return json
 
 
 @app.get('/api/messages')
