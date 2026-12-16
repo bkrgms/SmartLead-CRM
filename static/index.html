@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>SmartLead CRM</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+
+<body>
+
+<main>
+
+    <header>
+        <div class="brand">
+            <h1>SmartLead<span> CRM</span></h1>
+        </div>
+
+        <div class="header-actions">
+            <a href="/docs" target="_blank" rel="noopener">
+                API Docs
+            </a>
+        </div>
+    </header>
+
+    <section class="metrics">
+
+        <article>
+            <span>Toplam mesaj</span>
+            <strong id="total">0</strong>
+        </article>
+
+        <article>
+            <span>Yeni talepler</span>
+            <strong id="new">0</strong>
+        </article>
+
+        <article>
+            <span>İşlemde</span>
+            <strong id="in_progress">0</strong>
+        </article>
+
+        <article>
+            <span>Tamamlanan</span>
+            <strong id="resolved">0</strong>
+        </article>
+
+    </section>
+
+    <section class="layout">
+
+        <aside class="panel">
+
+            <h2>Yeni mesaj</h2>
+
+            <form id="event-form">
+
+                <label>
+                    Kanal
+                    <select id="channel">
+                        <option value="instagram">Instagram</option>
+                        <option value="whatsapp">WhatsApp</option>
+                    </select>
+                </label>
+
+                <label>
+                    Müşteri ID
+                    <input
+                        id="sender"
+                        placeholder="customer-001"
+                        required
+                        maxlength="200"
+                    >
+                </label>
+
+                <label>
+                    Mesaj
+                    <textarea
+                        id="message"
+                        placeholder="Mesajınızı yazın..."
+                        required
+                        maxlength="4000"
+                        rows="5"
+                    ></textarea>
+                </label>
+
+                <button type="submit" id="send">
+                    Mesaj gönder
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary"
+                    id="retry"
+                    disabled
+                >
+                    Son mesajı tekrar gönder
+                </button>
+
+            </form>
+
+            <p id="feedback" role="status" aria-live="polite"></p>
+
+        </aside>
+
+        <section class="panel inbox">
+
+            <div class="inbox-head">
+
+                <h2>Gelen kutusu</h2>
+
+                <button id="refresh" class="secondary">
+                    ↻ Yenile
+                </button>
+
+            </div>
+
+            <label class="filter">
+                Durum
+                <select id="filter">
+                    <option value="all">Tüm mesajlar</option>
+                    <option value="new">Yeni</option>
+                    <option value="in_progress">İşlemde</option>
+                    <option value="resolved">Tamamlandı</option>
+                </select>
+            </label>
+
+            <div id="messages" aria-live="polite"></div>
+
+        </section>
+
+    </section>
+
+</main>
+
+</body>
+</html>
